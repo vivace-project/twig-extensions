@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\Bridge\Symfony\DependencyInjection;
+namespace Vivace\Twig\Bridge\Symfony\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Processor;
 use Symfony\Component\Config\FileLocator;
@@ -22,7 +25,7 @@ use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
  */
-final class SonataTwigExtension extends Extension
+final class VivaceTwigExtension extends Extension
 {
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -35,7 +38,7 @@ final class SonataTwigExtension extends Extension
         $loader->load('twig.php');
 
         $this->registerFlashTypes($container, $config);
-        $container->setParameter('sonata.twig.form_type', $config['form_type']);
+        $container->setParameter('vivace.twig.form_type', $config['form_type']);
     }
 
     /**
@@ -48,16 +51,16 @@ final class SonataTwigExtension extends Extension
         $mergedConfig = array_merge_recursive($config['flashmessage'], [
             'success' => ['types' => [
                 'success',
-                'sonata_flash_success',
+                'vivace_flash_success',
                 'sonata_user_success',
             ]],
             'warning' => ['types' => [
                 'warning',
-                'sonata_flash_info',
+                'vivace_flash_info',
             ]],
             'danger' => ['types' => [
                 'error',
-                'sonata_flash_error',
+                'vivace_flash_error',
                 'sonata_user_error',
             ]],
         ]);
@@ -69,7 +72,7 @@ final class SonataTwigExtension extends Extension
             $cssClasses[$typeKey] = \array_key_exists('css_class', $typeConfig) ? $typeConfig['css_class'] : $typeKey;
         }
 
-        $identifier = 'sonata.twig.flashmessage.manager';
+        $identifier = 'vivace.twig.flashmessage.manager';
 
         $definition = $container->getDefinition($identifier);
         $definition->replaceArgument(1, $types);
